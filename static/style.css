@@ -1,0 +1,142 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: #243b55;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 160px;
+    padding: 18px;
+    border: 2px solid #dce3eb;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+    outline: none;
+    transition: 0.3s;
+}
+
+textarea:focus {
+    border-color: #243b55;
+    box-shadow: 0 0 8px rgba(36, 59, 85, 0.2);
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 32px;
+    background: #243b55;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #141e30;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid;
+}
+
+.result h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.result h3 {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.result.real {
+    background: #e8f8ee;
+    border-color: #28a745;
+}
+
+.result.real h2,
+.result.real h3 {
+    color: #16743a;
+}
+
+.result.fake {
+    background: #fdeaea;
+    border-color: #dc3545;
+}
+
+.result.fake h2,
+.result.fake h3 {
+    color: #c82333;
+}
+
+.reset-button {
+    background: #64748b;
+    margin-top: 15px;
+}
+
+.reset-button:hover {
+    background: #475569;
+}
+
+footer {
+    margin-top: 35px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    textarea {
+        height: 140px;
+    }
+}

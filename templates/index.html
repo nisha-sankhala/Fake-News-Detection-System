@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Fake News Detection System</h1>
+
+        <p class="subtitle">
+            Analyze news headlines using Machine Learning.
+        </p>
+
+        <form method="POST">
+
+            <textarea
+                name="news"
+                placeholder="Enter your news headline here..."
+                required>{{ news_title }}</textarea>
+
+            <button type="submit">Predict News</button>
+
+        </form>
+
+        {% if prediction %}
+            <div class="result {% if prediction == 'REAL NEWS' %}real{% else %}fake{% endif %}">
+                <h2>Prediction Result</h2>
+                <h3>{{ prediction }}</h3>
+            </div>
+
+            <button type="button" class="reset-button"
+                onclick="window.location.href='/'">
+                Check Another News
+            </button>
+        {% endif %}
+
+        <footer>
+            <p>Powered by Python | Flask | Scikit-learn</p>
+            <p>Fake News Detection – Machine Learning Project</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
