@@ -1,4 +1,5 @@
 
+import pandas as pd
 import joblib
 import matplotlib.pyplot as plt
 from sklearn.metrics import (
@@ -16,6 +17,7 @@ X_train, X_test, y_train, y_test = joblib.load(
 )
 
 # Load trained models
+vectorizer = joblib.load("models/tfidf_vectorizer.pkl")
 knn = joblib.load("models/knn_model.pkl")
 svm = joblib.load("models/svm_model.pkl")
 
@@ -56,6 +58,36 @@ for name, (model, predictions) in models.items():
     plt.title(f"{name} Confusion Matrix")
     plt.savefig(f"graphs/{name.lower()}_confusion_matrix.png")
     plt.close()
+print("\nActual test label distribution:")
+print(y_test.value_counts())
+
+print("\nSVM predicted label distribution:")
+print(pd.Series(svm_predictions).value_counts())
 
 print("\nMODEL EVALUATION COMPLETED!")
 print("Confusion matrix graphs saved in graphs folder.")
+# TEST MODEL USING ACTUAL FAKE NEWS FROM DATASET
+
+print("\n========== FAKE NEWS TEST ==========")
+
+df = pd.read_csv("dataset/FakeNewsNet_processed.csv")
+
+fake_samples = df[df["real"] == 0].sample(
+    n=5,
+    random_state=42
+)
+
+sample_texts = fake_samples["processed_title"].astype(str)
+
+sample_features = vectorizer.transform(sample_texts)
+
+sample_predictions = svm.predict(sample_features)
+
+for title, actual, predicted in zip(
+    sample_texts,
+    fake_samples["real"],
+    sample_predictions
+):
+    print("\nHeadline:", title)
+    print("Actual:", actual)
+    print("Predicted:", predicted)
